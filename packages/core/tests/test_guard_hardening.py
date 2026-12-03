@@ -24,5 +24,17 @@ class TestSecretNames(unittest.TestCase):
             self.assertEqual(ctx.exception.code, "USAGE")
 
 
+class TestSecretBom(unittest.TestCase):
+    def test_utf8_bom_secrets_file_is_readable(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            os.environ["FOXOS_HOME"] = td
+            path = Path(td) / "secrets.json"
+            payload = {"OPENAI_API_KEY": {"value": "sk-live-abcdef", "updated": "2026-01-01T00:00:00+0000"}}
+            path.write_bytes(b"\xef\xbb\xbf" + json.dumps(payload).encode("utf-8"))
+            loaded = _load()
+            self.assertIn("OPENAI_API_KEY", loaded)
+            self.assertEqual(get("OPENAI_API_KEY"), "sk-live-abcdef")
+
+
 if __name__ == "__main__":
     unittest.main()

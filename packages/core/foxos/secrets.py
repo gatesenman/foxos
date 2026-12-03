@@ -26,7 +26,7 @@ def _path() -> Path:
 
 def _load() -> dict:
     try:
-        return json.loads(_path().read_text(encoding="utf-8"))
+        return json.loads(_path().read_text(encoding="utf-8-sig"))
     except (OSError, ValueError):
         return {}
 
