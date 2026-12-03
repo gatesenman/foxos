@@ -28,7 +28,14 @@ def place() -> str:
         return p
     try:
         for ln in OS_RELEASE.read_text(encoding="utf-8").splitlines():
-            if ln.strip() == "ID=foxos" or ln.strip() == 'ID="foxos"':
+            s = ln.strip()
+            if not s or s.startswith("#") or "=" not in s:
+                continue
+            key, _, val = s.partition("=")
+            if key.strip().upper() != "ID":
+                continue
+            ident = val.strip().strip('"').strip("'")
+            if ident.lower() == "foxos":
                 return "foxos"
     except OSError:
         pass
