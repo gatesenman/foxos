@@ -20,8 +20,8 @@ RESERVED_DIR = ".foxos"
 
 def default_root() -> Path:
     env = os.environ.get("FOXOS_WORKSPACE")
-    if env:
-        return Path(env)
+    if env and env.strip():
+        return Path(env.strip()).expanduser()
     return Path.home() / "FoxOS" / "workspace"
 
 

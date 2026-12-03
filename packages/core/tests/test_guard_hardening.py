@@ -36,5 +36,26 @@ class TestSecretBom(unittest.TestCase):
             self.assertEqual(get("OPENAI_API_KEY"), "sk-live-abcdef")
 
 
+class TestWorkspaceRoot(unittest.TestCase):
+    def test_foxos_workspace_strips_and_expands_user(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            home = Path(td) / "home"
+            home.mkdir()
+            target = home / "ws"
+            target.mkdir()
+            old_home = os.environ.get("HOME")
+            os.environ["HOME"] = str(home)
+            os.environ["FOXOS_WORKSPACE"] = "  ~/ws  "
+            try:
+                root = default_root()
+                self.assertEqual(root.resolve(), target.resolve())
+            finally:
+                if old_home is None:
+                    os.environ.pop("HOME", None)
+                else:
+                    os.environ["HOME"] = old_home
+                os.environ.pop("FOXOS_WORKSPACE", None)
+
+
 if __name__ == "__main__":
     unittest.main()
