@@ -46,6 +46,7 @@ def _save(d: dict) -> None:
 
 
 def _check_name(name: str) -> str:
+    name = (name or "").strip()
     if not name or len(name) > 200 or any(c in name for c in "\n\r\x00"):
         raise FoxError("USAGE", tr("secrets.bad_name"))
     return name
