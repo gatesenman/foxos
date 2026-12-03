@@ -68,5 +68,29 @@ class TestLockNormalization(unittest.TestCase):
             self.assertEqual(a, c)
 
 
+class TestHostPlace(unittest.TestCase):
+    def test_os_release_id_foxos_is_case_insensitive_and_quoted(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            release = Path(td) / "os-release"
+            release.write_text('NAME=FoxOS\nID="FoxOS"\n', encoding="utf-8")
+            old_place = os.environ.pop("FOXOS_PLACE", None)
+            old_rel = os.environ.get("FOXOS_OS_RELEASE")
+            os.environ["FOXOS_OS_RELEASE"] = str(release)
+            # hostguard.OS_RELEASE is bound at import time; exercise place() via env override of the path
+            # by calling the file read through a reloaded constant if needed.
+            try:
+                # Re-read using the same env hook. If OS_RELEASE was captured at import,
+                # monkeypatch the module attribute.
+                import foxos.hostguard as hg
+                hg.OS_RELEASE = release
+                self.assertEqual(place(), "foxos")
+            finally:
+                if old_place is not None:
+                    os.environ["FOXOS_PLACE"] = old_place
+                os.environ.pop("FOXOS_OS_RELEASE", None)
+                if old_rel is not None:
+                    os.environ["FOXOS_OS_RELEASE"] = old_rel
+
+
 if __name__ == "__main__":
     unittest.main()
