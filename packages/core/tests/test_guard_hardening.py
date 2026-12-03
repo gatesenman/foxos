@@ -57,5 +57,16 @@ class TestWorkspaceRoot(unittest.TestCase):
                 os.environ.pop("FOXOS_WORKSPACE", None)
 
 
+class TestLockNormalization(unittest.TestCase):
+    def test_equivalent_relative_paths_share_a_lock_file(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ws = Workspace(td)
+            a = _lock_file(ws, "docs/a.txt")
+            b = _lock_file(ws, "docs/foo/../a.txt")
+            c = _lock_file(ws, "docs//a.txt")
+            self.assertEqual(a, b)
+            self.assertEqual(a, c)
+
+
 if __name__ == "__main__":
     unittest.main()

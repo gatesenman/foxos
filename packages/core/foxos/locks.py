@@ -24,7 +24,7 @@ STALE_AFTER_SECONDS = 600
 
 
 def _lock_file(ws: Workspace, rel_path: str) -> Path:
-    key = os.path.normcase(rel_path)
+    key = os.path.normcase(os.path.normpath(str(rel_path).replace("\\", "/")))
     digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
     return ws.locks_dir / f"{digest}.lock"
 
