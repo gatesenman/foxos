@@ -41,23 +41,23 @@
 
 *需要你批准*
 
-![智能體設置](docs/screenshots/bots-ui-settings-after.png)
+![智能體設定](docs/screenshots/bots-ui-settings-after.png)
 
-*智能體設置*
+*智能體設定*
 
 ## 功能特色
 
 - | 領域 | 內容 |
 | --- | --- |
-| 桌面 | 窗口管理（拖動、縮放、最大化、任務欄）、開始菜單、全局搜索（應用 + 工作空間文件）、會話還原；無 emoji |
-| 程序圖標 | 每個程序顯示它自己的開源項目自帶的圖標：Everything 應用用上遊 `icon-128.png`（MIT 應用隨附，AGPL 應用安裝後從上遊元件讀取）、LibreOffice 用本機安裝的圖標、終端用系統終端圖標、編輯器用 VS Code / Code - OSS 圖標、瀏覽器用 Electron 圖標、ACP 智能體用註冊表 `icon` 字段；狐狸OS 自己的程序（文件、設置、環境、應用中心）保留狐狸OS 風格；線性字體圖標只用於按鈕等控件。來源與許可見 [third-party-icons/NOTICE.md](apps/desktop/src/third-party-icons/NOTICE.md) |
-| 內建應用 | 終端（node-pty / ConPTY）、文件管理器、Monaco 編輯器、瀏覽器、應用中心、設置、安裝嚮導、環境 |
+| 桌面 | 窗口管理（拖動、縮放、最大化、任務欄）、開始菜單、全局搜尋（應用 + 工作空間文件）、會話還原；無 emoji |
+| 程序圖標 | 每個程序顯示它自己的開源項目自帶的圖標：Everything 應用用上遊 `icon-128.png`（MIT 應用隨附，AGPL 應用安裝後從上遊元件讀取）、LibreOffice 用本機安裝的圖標、終端用系統終端圖標、編輯器用 VS Code / Code - OSS 圖標、瀏覽器用 Electron 圖標、ACP 智能體用註冊表 `icon` 字段；狐狸OS 自己的程序（文件、設定、環境、應用中心）保留狐狸OS 風格；線性字體圖標只用於按鈕等控件。來源與許可見 [third-party-icons/NOTICE.md](apps/desktop/src/third-party-icons/NOTICE.md) |
+| 內建應用 | 終端（node-pty / ConPTY）、文件管理器、Monaco 編輯器、瀏覽器、應用中心、設定、安裝嚮導、環境 |
 | 辦公 | `foxos sheets` / `docs` / `slides` 讀寫標準 .xlsx / .docx / .pptx（公式、原生圖表、表格、備註），LibreOffice 原生窗口打開、求值與匯出 |
 | Everything 應用 | 51 個開源應用（9 個分組），本機構建運行；每個應用有從介面實際遍歷出的語義命令（`foxos <應用> <資源> <動作>`），見 [docs/everything-apps.md](docs/everything-apps.md) 與 [docs/operations/](docs/operations/) |
 | 智能體 | ACP 客戶端（會話面板、運行位置：宿主或某個環境）、ACP 官方註冊表一鍵安裝、MCP 服務（stdio / Streamable HTTP、令牌、compact / full 工具集） |
 | 安全與協作 | 工作空間約束（拒絕 `../`、符號連結逃逸、保留目錄）、JSONL 審計日誌、文件鎖、原子保存與版本、人工接管（`PAUSED`，退出碼 8） |
 | 環境 | Linux 命名空間運行時（overlayfs、pivot_root、seccomp、cgroup v2 / rlimit）、`.foxenv` 鏡像、快照、克隆、匯出；Windows：WSL2、Windows Sandbox、Hyper-V；提供者協議；**在線安裝預設系統**（已配好桌面、中文、Node / Bun / Python、ACP 智能體與 foxos 橋的 Debian 12 / Ubuntu 24.04 / 狐狸OS，以及按微軟 / Apple 官方介質自動配置的 Windows 評估版與 macOS，分卷斷點續傳、sha256 校驗），見 [docs/presets.md](docs/presets.md) |
-| 多語言 | 簡體中文（預設）與 English：安裝嚮導第一步與設置裏切換，立即生效並保存；`foxos` 命令行、MCP 工具說明與內核錯誤消息跟隨 `--lang` / `FOXOS_LANG`（JSON 字段名與錯誤碼不變）；Windows 安裝程序與 `install.ps1` 中英雙語；Everything 應用通過 Chromium 語言接收狐狸OS 語言，上遊提供中文介面的（spreadsheet）隨之切換，其餘在應用中心標「英文介面」（逐個記錄見 [docs/everything-apps.md](docs/everything-apps.md)）。詞條在 `apps/desktop/src/locales/` 與 `packages/core/foxos/data/locales/` |
+| 多語言 | 簡體中文（預設）與 English：安裝嚮導第一步與設定裏切換，立即生效並保存；`foxos` 命令行、MCP 工具說明與內核錯誤消息跟隨 `--lang` / `FOXOS_LANG`（JSON 字段名與錯誤碼不變）；Windows 安裝程序與 `install.ps1` 中英雙語；Everything 應用通過 Chromium 語言接收狐狸OS 語言，上遊提供中文介面的（spreadsheet）隨之切換，其餘在應用中心標「英文介面」（逐個記錄見 [docs/everything-apps.md](docs/everything-apps.md)）。詞條在 `apps/desktop/src/locales/` 與 `packages/core/foxos/data/locales/` |
 | 滾動條 | 不用系統預設滾動條：外殼、所有窗口與 Everything 應用（注入到每個 webview）統一用狐狸OS 細滾動條——軌道透明、平時隱藏、指向或滾動時出現、指向時加寬、拖動時爲強調色，隨深淺色主題變化；Monaco 與終端（xterm）使用相同尺寸與顏色 |
 
 ## 執行環境
