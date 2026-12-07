@@ -1,4 +1,4 @@
-# Linux / macOS: Ubuntu / Debian에서는 deb, Fedora / RHEL / openSUSE에서는 rpm, 그 외 또는 sudo 없이 ~/.local
+# FoxOS（狐狸OS）
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
@@ -67,6 +67,8 @@ AI 에이전트 팀을 위한 데스크톱 OS 플랫폼
 가벼운 격리(`foxos sandbox`): 별도의 시스템을 만들지 않고 호스트의 도구를 바로 쓰지만, 읽고 쓸 수 있는 것은 작업 공간뿐이며 네트워크를 끌 수도 있습니다(Linux Landlock + seccomp, macOS Seatbelt, Windows 제한 토큰 / AppContainer + 작업 개체). 세션 패널의 '실행 위치'에서 '가벼운 샌드박스'를 고를 수 있습니다. 자세한 내용은 [docs/sandbox.md](docs/sandbox.md).
 
 ## 설치
+
+> Linux / macOS: Ubuntu / Debian에서는 deb, Fedora / RHEL / openSUSE에서는 rpm, 그 외 또는 sudo 없이 ~/.local
 
 ```bash
 git clone https://github.com/gatesenman/foxos.git && cd foxos

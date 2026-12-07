@@ -1,4 +1,4 @@
-# Linux / macOS : deb sur Ubuntu / Debian, rpm sur Fedora / RHEL / openSUSE, ~/.local ailleurs ou sans sudo
+# FoxOS
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
@@ -67,6 +67,8 @@ L'application Environnements et la commande `foxos env` gèrent des environnemen
 Isolation légère (`foxos sandbox`) : aucun système séparé n'est créé. Les outils de l'hôte sont utilisés directement, mais ils ne peuvent lire et écrire que l'espace de travail, et le réseau peut éventuellement être coupé (Linux Landlock + seccomp, macOS Seatbelt, jeton restreint Windows / AppContainer + objet de travail). L'« emplacement d'exécution » du panneau de session peut être réglé sur « bac à sable léger ». Voir [docs/sandbox.md](docs/sandbox.md).
 
 ## Installation
+
+> Linux / macOS : deb sur Ubuntu / Debian, rpm sur Fedora / RHEL / openSUSE, ~/.local ailleurs ou sans sudo
 
 ```bash
 git clone https://github.com/gatesenman/foxos.git && cd foxos
