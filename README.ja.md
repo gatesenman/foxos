@@ -1,4 +1,4 @@
-# Linux / macOS：Ubuntu / Debian では deb、Fedora / RHEL / openSUSE では rpm、それ以外または sudo なしでは ~/.local
+# FoxOS（狐狸OS）
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
@@ -67,6 +67,8 @@ AI エージェントチーム向けデスクトップ OS プラットフォー�
 軽量分離（`foxos sandbox`）：独立したシステムは作らず、ホスト上のツールを直接使いますが、読み書きできるのはワークスペースのみで、ネットを切ることもできます（Linux Landlock + seccomp、macOS Seatbelt、Windows の制限付きトークン / AppContainer + ジョブオブジェクト）。セッションパネルの「実行位置」で「軽量サンドボックス」を選べます。詳しくは [docs/sandbox.md](docs/sandbox.md)。
 
 ## インストール
+
+> Linux / macOS：Ubuntu / Debian では deb、Fedora / RHEL / openSUSE では rpm、それ以外または sudo なしでは ~/.local
 
 ```bash
 git clone https://github.com/gatesenman/foxos.git && cd foxos

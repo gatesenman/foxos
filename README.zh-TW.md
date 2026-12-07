@@ -1,4 +1,4 @@
-# Linux / macOS：Ubuntu / Debian 用 deb，Fedora / RHEL / openSUSE 用 rpm，其他發行版或沒有 sudo 時裝到 ~/.local
+# 狐狸OS（FoxOS）
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
@@ -72,6 +72,8 @@
 輕量隔離（`foxos sandbox`）：不建獨立系統，直接用宿主上的工具運行，但只能讀寫工作空間、可選不聯網（Linux Landlock + seccomp，macOS Seatbelt，Windows 受限令牌 / AppContainer + 作業對象）。會話面板「運行位置」可選「輕量沙箱」。見 [docs/sandbox.md](docs/sandbox.md)。
 
 ## 安裝
+
+> Linux / macOS：Ubuntu / Debian 用 deb，Fedora / RHEL / openSUSE 用 rpm，其他發行版或沒有 sudo 時裝到 ~/.local
 
 從源碼運行（Linux，Windows 同理）：
 

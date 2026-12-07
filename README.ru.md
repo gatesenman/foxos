@@ -1,4 +1,4 @@
-# Linux / macOS: deb в Ubuntu / Debian, rpm в Fedora / RHEL / openSUSE, ~/.local в остальных случаях или без sudo
+# FoxOS
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · **Русский**
 
@@ -67,6 +67,8 @@
 Лёгкая изоляция (`foxos sandbox`): отдельная система не создаётся. Инструменты узла используются напрямую, но читать и писать можно только рабочее пространство, а сеть можно по желанию отключить (Linux Landlock + seccomp, macOS Seatbelt, ограниченный токен Windows / AppContainer + объект задания). В «месте выполнения» панели сессии можно выбрать «лёгкую песочницу». См. [docs/sandbox.md](docs/sandbox.md).
 
 ## Установка
+
+> Linux / macOS: deb в Ubuntu / Debian, rpm в Fedora / RHEL / openSUSE, ~/.local в остальных случаях или без sudo
 
 ```bash
 git clone https://github.com/gatesenman/foxos.git && cd foxos
